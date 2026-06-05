@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>다이브메이트 — 같이 갈 다이빙 버디를 찾다</title>
+<meta name="description" content="혼자였던 다이빙이 함께가 되는 곳. 다이버 커뮤니티·버디 매칭 앱 다이브메이트." />
+
+<!-- 오픈그래프 (카톡/인스타 공유 미리보기) -->
+<meta property="og:title" content="다이브메이트 — 같이 갈 다이빙 버디를 찾다" />
+<meta property="og:description" content="실력·지역 맞는 버디 매칭부터 안전까지. 다이버 커뮤니티 앱." />
+<meta property="og:type" content="website" />
+
+<style>
+  @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
+
+  :root {
+    --bg-top: #faf5ff;
+    --bg-bottom: #e4d2f4;
+    --ink: #2e1a47;
+    --ink-soft: #6b5685;
+    --accent: #7c46b8;
+    --coral: #ff7a59;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(170deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 헤더 ---------- */
+  .brand {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 40px 0 0;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.5px;
+  }
+  .brand .dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 12px rgba(124,70,184,0.5);
+  }
+
+  /* ---------- 히어로 ---------- */
+  .hero { text-align: center; padding: 56px 0 48px; }
+  .hero .kicker {
+    font-size: 15px; font-weight: 700; color: var(--accent);
+    letter-spacing: 3px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 44px; font-weight: 800; line-height: 1.2;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 .hi { color: var(--accent); }
+  .hero p.sub {
+    margin-top: 22px; font-size: 18px; font-weight: 500;
+    color: var(--ink-soft); letter-spacing: -0.3px;
+  }
+
+  /* ---------- 다운로드 버튼 ---------- */
+  .stores {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 38px; align-items: center;
+  }
+  .store-btn {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; max-width: 320px;
+    background: #1b1620; color: #fff;
+    text-decoration: none;
+    padding: 15px 26px; border-radius: 16px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 10px 28px rgba(43,26,71,0.22);
+  }
+  .store-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(43,26,71,0.3); }
+  .store-btn svg { width: 28px; height: 28px; flex-shrink: 0; }
+  .store-btn .label { text-align: left; line-height: 1.2; }
+  .store-btn .label .small { font-size: 11px; opacity: .8; display: block; }
+  .store-btn .label .big { font-size: 19px; font-weight: 700; }
+
+  /* ---------- 기능 ---------- */
+  .features { padding: 24px 0 8px; }
+  .features h2 {
+    text-align: center; font-size: 26px; font-weight: 800;
+    letter-spacing: -1px; margin-bottom: 8px;
+  }
+  .features h2 .coral { color: var(--coral); }
+  .features .lead {
+    text-align: center; color: var(--ink-soft);
+    font-size: 16px; margin-bottom: 32px;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .feat {
+    background: var(--card); border-radius: 20px;
+    padding: 26px 20px; text-align: center;
+    box-shadow: 0 12px 30px rgba(124,70,184,0.10);
+    border: 1px solid rgba(124,70,184,0.10);
+  }
+  .feat img { width: 64px; height: 64px; object-fit: contain; margin-bottom: 14px; }
+  .feat .t { font-size: 19px; font-weight: 800; letter-spacing: -0.5px; }
+  .feat .d { font-size: 14px; color: var(--ink-soft); margin-top: 6px; line-height: 1.4; }
+
+  /* ---------- 하단 CTA ---------- */
+  .cta-band {
+    margin: 44px 0 0; padding: 40px 28px;
+    background: linear-gradient(165deg, #efe1fb 0%, #d4b5e8 100%);
+    border-radius: 28px; text-align: center;
+  }
+  .cta-band h3 { font-size: 28px; font-weight: 800; letter-spacing: -1px; }
+  .cta-band p { color: var(--ink-soft); margin-top: 10px; font-size: 16px; }
+  .cta-band .mini-stores { display: flex; gap: 12px; justify-content: center; margin-top: 24px; }
+  .mini-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #1b1620; color: #fff; text-decoration: none;
+    padding: 11px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  }
+  .mini-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- 푸터 ---------- */
+  footer { text-align: center; padding: 36px 0 48px; color: var(--ink-soft); }
+  footer .ig {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--accent); text-decoration: none; font-weight: 700; font-size: 17px;
+  }
+  footer .copy { margin-top: 14px; font-size: 13px; opacity: .8; }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 38px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand"><span class="dot"></span>다이브메이트</div>
+
+  <!-- ===== 히어로 ===== -->
+  <section class="hero">
+    <div class="kicker">다이버 커뮤니티 · 버디 매칭</div>
+    <h1>혼자였던 다이빙이<br /><span class="hi">함께</span>가 되는 곳</h1>
+    <p class="sub">실력·지역 맞는 버디부터 안전까지,<br />같이 갈 다이빙 메이트를 찾아요.</p>
+
+    <div class="stores">
+      <!-- TODO: href를 실제 App Store 링크로 교체 -->
+      <a class="store-btn" href="#" aria-label="App Store에서 다운로드">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M16.36 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.65zM14.13 6.02c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.69-1.11 1.79-.97 2.84 1.02.08 2.07-.52 2.71-1.3z"/></svg>
+        <span class="label"><span class="small">App Store</span><span class="big">iOS 다운로드</span></span>
+      </a>
+      <!-- TODO: href를 실제 Google Play 링크로 교체 -->
+      <a class="store-btn" href="#" aria-label="Google Play에서 다운로드">
+        <svg viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 2.4 13 11.8l-2.5 2.5L3.6 2.4z"/><path fill="#60a5fa" d="M3.6 2.4 10.5 9.3 3.6 21.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1z" opacity=".9"/><path fill="#fbbf24" d="m13 11.8 2.9 2.9-3.4 1.9-2-2.3 2.5-2.5z"/><path fill="#f87171" d="m10.5 14.3 2 2.3-7 3.9c-.5.3-1 .2-1.4-.1l6.4-6.1z"/></svg>
+        <span class="label"><span class="small">Google Play</span><span class="big">Android 다운로드</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== 기능 ===== -->
+  <section class="features">
+    <h2>다이빙이 <span class="coral">더 쉬워져요</span></h2>
+    <p class="lead">초보 다이버도 마음 놓고 함께</p>
+    <div class="grid">
+      <div class="feat"><img src="assets/mask.png" alt="" /><div class="t">버디 매칭</div><div class="d">나랑 맞는 짝 찾기</div></div>
+      <div class="feat"><img src="assets/location.png" alt="" /><div class="t">지역 모임</div><div class="d">근처 번개·동행</div></div>
+      <div class="feat"><img src="assets/logbook.png" alt="" /><div class="t">로그 공유</div><div class="d">기록하고 자랑하기</div></div>
+      <div class="feat"><img src="assets/safety.png" alt="" /><div class="t">안전 검증</div><div class="d">믿을 수 있는 버디</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 하단 CTA ===== -->
+  <section class="cta-band">
+    <h3>지금 첫 버디를<br />만나보세요</h3>
+    <p>App Store · Google Play에서<br />“다이브메이트” 검색</p>
+    <div class="mini-stores">
+      <a class="mini-btn" href="#"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.36 12.78c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-2.99-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.29 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.65zM14.13 6.02c.64-.78 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.69-1.11 1.79-.97 2.84 1.02.08 2.07-.52 2.71-1.3z"/></svg>App Store</a>
+      <a class="mini-btn" href="#"><svg viewBox="0 0 24 24"><path fill="#34d399" d="M3.6 2.4 13 11.8l-2.5 2.5L3.6 2.4z"/><path fill="#60a5fa" d="M3.6 2.4 10.5 9.3 3.6 21.6c-.3-.2-.5-.6-.5-1.1V3.5c0-.5.2-.9.5-1.1z" opacity=".9"/><path fill="#fbbf24" d="m13 11.8 2.9 2.9-3.4 1.9-2-2.3 2.5-2.5z"/><path fill="#f87171" d="m10.5 14.3 2 2.3-7 3.9 5-6.2z"/></svg>Google Play</a>
+    </div>
+  </section>
+
+  <!-- ===== 푸터 ===== -->
+  <footer>
+    <a class="ig" href="https://instagram.com/divemates_official" target="_blank" rel="noopener">@divemates_official</a>
+    <div class="copy">© 2026 다이브메이트 · DiveMate</div>
+  </footer>
+
+</div>
+</body>
+</html>
